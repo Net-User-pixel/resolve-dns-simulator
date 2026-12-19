@@ -1,0 +1,64 @@
+:root{
+  --paper:#eef1f4; --card:#ffffff; --ink:#17202a; --muted:#4a5663; --line:#c5ccd3;
+  --teal:#0b6e6e; --teal-ink:#ffffff; --cache:#5b3fa0; --cache-bg:#ece7f8;
+  --bad:#a3262a; --active-bg:#d7efec;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#12181e;--card:#1b232b;--ink:#e9eef2;--muted:#a9b5c0;--line:#33404c;
+    --teal:#4fc3bd;--teal-ink:#0c1b1b;--cache:#b9a6ee;--cache-bg:#2a2441;--bad:#ff8f93;--active-bg:#16403f;}
+}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:1rem/1.6 var(--sans);max-width:56rem;padding:0 1rem 3rem}
+h1,h2,h3{font-family:var(--serif);line-height:1.2}
+h1{font-size:clamp(2.4rem,9vw,4rem);margin:1.5rem 0 .25rem;letter-spacing:-.02em}
+h2{font-size:1.6rem;margin-top:0}
+h3{font-size:1.15rem;margin:1.5rem 0 .5rem}
+p{max-width:68ch}
+.lead{font-size:1.2rem;color:var(--muted)}
+code,td.val{font-family:var(--mono);font-size:.92em}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1rem 0 2rem}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.skip{position:absolute;left:-999px;background:var(--teal);color:var(--teal-ink);padding:.5rem 1rem}
+.skip:focus{left:1rem;top:1rem;z-index:5}
+section{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1.25rem;margin-bottom:1.5rem}
+form{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;margin:1rem 0}
+.field{display:flex;flex-direction:column;gap:.25rem;flex:1 1 16rem}
+.field.small{flex:0 1 8rem}
+label{font-weight:600}
+.check{display:flex;gap:.5rem;align-items:center;font-weight:400}
+input[type=text],select{font:inherit;padding:.6rem .7rem;border:2px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);min-height:2.75rem}
+input[type=checkbox]{width:1.25rem;height:1.25rem}
+.hint{font-size:.9rem;color:var(--muted)}
+.err{color:var(--bad);font-weight:600;min-height:1.2em}
+button{font:inherit;font-weight:600;padding:.6rem 1.1rem;min-height:2.75rem;border-radius:4px;border:2px solid var(--teal);background:var(--teal);color:var(--teal-ink);cursor:pointer}
+button.secondary{background:transparent;color:var(--teal)}
+button:hover{filter:brightness(1.1)}
+.buttons{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.actors{list-style:none;padding:0;margin:1.25rem 0;display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+.actors li{border:2px solid var(--line);border-radius:4px;padding:.6rem;display:flex;flex-direction:column;gap:.2rem;font-size:.9rem;background:var(--paper)}
+.actors li span{color:var(--muted);font-size:.8rem}
+.actors li.active{border-color:var(--teal);background:var(--active-bg)}
+.actors li.active.cache{border-color:var(--cache);background:var(--cache-bg)}
+.log{padding-left:1.4rem}
+.log li{margin:.4rem 0;padding:.4rem .6rem;border-left:4px solid var(--line)}
+.log li.empty{border-left-color:transparent;color:var(--muted);list-style:none;margin-left:-1.4rem}
+.log li[data-actor]{border-left-color:var(--teal)}
+.log li.cache{border-left-color:var(--cache);background:var(--cache-bg)}
+.log li.fail{border-left-color:var(--bad)}
+.log b{font-family:var(--mono);font-size:.85em}
+.answer{margin-top:1rem;font-family:var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.answer:not(:empty){border:2px solid var(--teal);padding:.8rem;border-radius:4px}
+.answer.fail{border-color:var(--bad)}
+.clock{font-size:1.2rem}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:30rem}
+caption{text-align:left;font-weight:600;padding-bottom:.4rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:var(--paper)}
+footer{color:var(--muted);font-size:.9rem}
+@media (max-width:42rem){.actors{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.actors li{transition:background .2s,border-color .2s}}

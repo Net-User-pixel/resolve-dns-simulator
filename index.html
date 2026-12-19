@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolve: see how DNS finds a website</title>
+<meta name="description" content="An interactive DNS simulator: watch a lookup travel from your device to the authoritative server, see caching and TTL, and find out why a changed record takes time to appear.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#simulator">Skip to the simulator</a>
+<header>
+  <h1>Resolve</h1>
+  <p class="lead">Type a domain name and watch DNS find its address, one server at a time.</p>
+  <nav aria-label="Sections">
+    <a href="#simulator">Lookup</a>
+    <a href="#cache">Cache and clock</a>
+    <a href="#migration">Changing a record</a>
+  </nav>
+</header>
+<main>
+<section id="simulator" aria-labelledby="h-sim">
+  <h2 id="h-sim">1. Look up a domain</h2>
+  <p>DNS is the internet's phone book: it turns a name like <code>portal.campushub.test</code> into an IP address. Pick a name below (all are fictional), press Look up, and follow the steps.</p>
+  <form id="lookup-form" novalidate>
+    <div class="field">
+      <label for="domain">Domain name</label>
+      <input id="domain" type="text" name="domain" list="known" value="portal.campushub.test" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="domain-help domain-err">
+      <datalist id="known"></datalist>
+      <span id="domain-help" class="hint">portal.campushub.test follows a chain of two aliases (CNAME) into another domain.</span>
+      <span id="domain-err" class="err" role="alert"></span>
+    </div>
+    <div class="field small">
+      <label for="rtype">Record type</label>
+      <select id="rtype" name="rtype">
+        <option>A</option><option>AAAA</option><option>CNAME</option><option>MX</option><option>NS</option><option>TXT</option>
+      </select>
+    </div>
+    <button type="submit">Look up</button>
+    <label class="check"><input type="checkbox" id="skip"> Skip the animation</label>
+  </form>
+
+  <ol class="actors" aria-label="Servers in the lookup path">
+    <li data-actor="device"><strong>Your device</strong><span>asks</span></li>
+    <li data-actor="resolver"><strong>Resolver</strong><span>does the legwork, keeps a cache</span></li>
+    <li data-actor="root"><strong>Root server</strong><span>knows who runs each TLD</span></li>
+    <li data-actor="tld"><strong>TLD server</strong><span>knows who runs each domain</span></li>
+    <li data-actor="auth"><strong>Authoritative server</strong><span>holds the real records</span></li>
+  </ol>
+  <h3>What is happening</h3>
+  <ol id="log" class="log" aria-live="polite"><li class="empty">Nothing yet. Press Look up.</li></ol>
+  <div id="answer" class="answer" aria-live="polite"></div>
+</section>
+
+<section id="cache" aria-labelledby="h-cache">
+  <h2 id="h-cache">2. The cache and the clock</h2>
+  <p>Every answer comes with a <strong>TTL</strong> (time to live) in seconds. Until it runs out, the resolver answers from memory and asks nobody. Look up the same name twice, then move the simulated clock forward to watch entries expire.</p>
+  <p class="clock">Simulated time: <strong id="clock">0s</strong></p>
+  <div class="buttons" role="group" aria-label="Move the simulated clock">
+    <button type="button" data-adv="30">+30 seconds</button>
+    <button type="button" data-adv="300">+5 minutes</button>
+    <button type="button" data-adv="3600">+1 hour</button>
+    <button type="button" id="flush" class="secondary">Empty the cache</button>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <caption>Records held in the resolver's cache</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Value</th><th scope="col">TTL left</th></tr></thead>
+      <tbody id="cache-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="migration" aria-labelledby="h-mig">
+  <h2 id="h-mig">3. Why my friend still sees the old site</h2>
+  <p>You change the A record of <code id="m-domain"></code> from <code id="m-old"></code> to <code id="m-new"></code>. Alice looked the site up a moment ago. Bob has never visited. Each uses a different resolver with its own cache. Run the steps in order and watch.</p>
+  <div class="buttons" role="group" aria-label="Migration steps">
+    <button type="button" id="m-alice">1. Alice looks up the site</button>
+    <button type="button" id="m-change">2. Change the A record</button>
+    <button type="button" id="m-alice2">3. Alice looks up again</button>
+    <button type="button" id="m-bob">4. Bob looks up</button>
+    <button type="button" id="m-wait" class="secondary">5. Wait until the TTL expires</button>
+    <button type="button" id="m-reset" class="secondary">Start over</button>
+  </div>
+  <p class="hint">The record's TTL is <span id="m-ttl"></span> seconds, so a resolver may keep the old answer that long.</p>
+  <ol id="m-log" class="log" aria-live="polite"><li class="empty">No events yet.</li></ol>
+</section>
+</main>
+<footer><p>Resolve is a teaching simulation. All domains and addresses are fictional. Built with plain HTML, CSS and JavaScript.</p></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,783 @@
+{
+ "meta": {
+  "description": "Simulated DNS data for Resolve (SEN 313 Project 3). Uses RFC 2606 reserved TLDs (.test, .example), RFC 5737 IPv4 documentation blocks and RFC 3849 IPv6 prefix, so no name or address can collide with a real one.",
+  "version": "2.0.0"
+ },
+ "rootServers": [
+  {
+   "name": "a.root-sim.net",
+   "ip": "192.0.2.1"
+  },
+  {
+   "name": "b.root-sim.net",
+   "ip": "198.51.100.1"
+  }
+ ],
+ "tldServers": {
+  "test": {
+   "name": "ns1.tld-test.net",
+   "ip": "192.0.2.250"
+  },
+  "example": {
+   "name": "ns1.tld-example.net",
+   "ip": "198.51.100.250"
+  }
+ },
+ "zones": {
+  "campushub.test": {
+   "authServer": {
+    "name": "ns1.campushub.test",
+    "ip": "192.0.2.10"
+   },
+   "names": {
+    "@": {
+     "NS": [
+      {
+       "value": "ns1.campushub.test",
+       "ttl": 600
+      },
+      {
+       "value": "ns2.campushub.test",
+       "ttl": 600
+      }
+     ],
+     "A": [
+      {
+       "value": "192.0.2.14",
+       "ttl": 300
+      }
+     ],
+     "AAAA": [
+      {
+       "value": "2001:db8:10::14",
+       "ttl": 300
+      }
+     ],
+     "MX": [
+      {
+       "value": "mail.campushub.test",
+       "ttl": 300,
+       "priority": 10
+      }
+     ],
+     "TXT": [
+      {
+       "value": "v=spf1 mx -all",
+       "ttl": 300
+      }
+     ]
+    },
+    "ns1": {
+     "A": [
+      {
+       "value": "192.0.2.10",
+       "ttl": 600
+      }
+     ]
+    },
+    "ns2": {
+     "A": [
+      {
+       "value": "192.0.2.11",
+       "ttl": 600
+      }
+     ]
+    },
+    "mail": {
+     "A": [
+      {
+       "value": "192.0.2.44",
+       "ttl": 300
+      }
+     ]
+    },
+    "portal": {
+     "CNAME": [
+      {
+       "value": "edge.campushub.test",
+       "ttl": 120
+      }
+     ]
+    },
+    "edge": {
+     "CNAME": [
+      {
+       "value": "origin.cloudgrid.test",
+       "ttl": 120
+      }
+     ]
+    }
+   }
+  },
+  "cloudgrid.test": {
+   "authServer": {
+    "name": "ns1.cloudgrid.test",
+    "ip": "192.0.2.20"
+   },
+   "names": {
+    "@": {
+     "NS": [
+      {
+       "value": "ns1.cloudgrid.test",
+       "ttl": 600
+      },
+      {
+       "value": "ns2.cloudgrid.test",
+       "ttl": 600
+      }
+     ],
+     "A": [
+      {
+       "value": "192.0.2.21",
+       "ttl": 120
+      }
+     ],
+     "AAAA": [
+      {
+       "value": "2001:db8:20::21",
+       "ttl": 120
+      }
+     ],
+     "MX": [
+      {
+       "value": "mx1.cloudgrid.test",
+       "ttl": 300,
+       "priority": 10
+      }
+     ],
+     "TXT": [
+      {
+       "value": "v=spf1 mx ~all",
+       "ttl": 300
+      }
+     ]
+    },
+    "ns1": {
+     "A": [
+      {
+       "value": "192.0.2.20",
+       "ttl": 600
+      }
+     ]
+    },
+    "ns2": {
+     "A": [
+      {
+       "value": "192.0.2.21",
+       "ttl": 600
+      }
+     ]
+    },
+    "mx1": {
+     "A": [
+      {
+       "value": "192.0.2.51",
+       "ttl": 300
+      }
+     ]
+    },
+    "origin": {
+     "A": [
+      {
+       "value": "192.0.2.88",
+       "ttl": 90
+      }
+     ],
+     "AAAA": [
+      {
+       "value": "2001:db8:20::88",
+       "ttl": 90
+      }
+     ],
+     "TXT": [
+      {
+       "value": "resolve-origin=cluster-west-2",
+       "ttl": 300
+      }
+     ]
+    }
+   }
+  },
+  "bowenlab.test": {
+   "authServer": {
+    "name": "ns1.bowenlab.test",
+    "ip": "192.0.2.30"
+   },
+   "names": {
+    "@": {
+     "NS": [
+      {
+       "value": "ns1.bowenlab.test",
+       "ttl": 600
+      },
+      {
+       "value": "ns2.bowenlab.test",
+       "ttl": 600
+      }
+     ],
+     "A": [
+      {
+       "value": "192.0.2.33",
+       "ttl": 120
+      }
+     ],
+     "AAAA": [
+      {
+       "value": "2001:db8:30::33",
+       "ttl": 120
+      }
+     ],
+     "MX": [
+      {
+       "value": "mail.bowenlab.test",
+       "ttl": 300,
+       "priority": 10
+      }
+     ],
+     "TXT": [
+      {
+       "value": "v=spf1 ip4:192.0.2.34 -all",
+       "ttl": 300
+      }
+     ]
+    },
+    "ns1": {
+     "A": [
+      {
+       "value": "192.0.2.30",
+       "ttl": 600
+      }
+     ]
+    },
+    "ns2": {
+     "A": [
+      {
+       "value": "192.0.2.31",
+       "ttl": 600
+      }
+     ]
+    },
+    "mail": {
+     "A": [
+      {
+       "value": "192.0.2.63",
+       "ttl": 300
+      }
+     ]
+    }
+   }
+  },
+  "naijamart.test": {
+   "authServer": {
+    "name": "ns1.naijamart.test",
+    "ip": "198.51.100.10"
+   },
+   "names": {
+    "@": {
+     "NS": [
+      {
+       "value": "ns1.naijamart.test",
+       "ttl": 600
+      },
+      {
+       "value": "ns2.naijamart.test",
+       "ttl": 600
+      }
+     ],
+     "A": [
+      {
+       "value": "198.51.100.42",
+       "ttl": 60
+      }
+     ],
+     "AAAA": [
+      {
+       "value": "2001:db8:40::42",
+       "ttl": 60
+      }
+     ],
+     "MX": [
+      {
+       "value": "aspmx.naijamart.test",
+       "ttl": 300,
+       "priority": 10
+      },
+      {
+       "value": "altmx.naijamart.test",
+       "ttl": 300,
+       "priority": 20
+      }
+     ],
+     "TXT": [
+      {
+       "value": "v=spf1 mx -all",
+       "ttl": 300
+      },
+      {
+       "value": "site-verify=nm-91a4f8c2",
+       "ttl": 300
+      }
+     ]
+    },
+    "ns1": {
+     "A": [
+      {
+       "value": "198.51.100.10",
+       "ttl": 600
+      }
+     ]
+    },
+    "ns2": {
+     "A": [
+      {
+       "value": "198.51.100.11",
+       "ttl": 600
+      }
+     ]
+    },
+    "aspmx": {
+     "A": [
+      {
+       "value": "198.51.100.72",
+       "ttl": 300
+      }
+     ]
+    },
+    "altmx": {
+     "A": [
+      {
+       "value": "198.51.100.73",
+       "ttl": 300
+      }
+     ]
+    },
+    "www": {
+     "CNAME": [
+      {
+       "value": "naijamart.test",
+       "ttl": 600
+      }
+     ]
+    }
+   }
+  },
+  "healthdesk.test": {
+   "authServer": {
+    "name": "ns1.healthdesk.test",
+    "ip": "198.51.100.20"
+   },
+   "names": {
+    "@": {
+     "NS": [
+      {
+       "value": "ns1.healthdesk.test",
+       "ttl": 600
+      },
+      {
+       "value": "ns2.healthdesk.test",
+       "ttl": 600
+      }
+     ],
+     "A": [
+      {
+       "value": "198.51.100.55",
+       "ttl": 180
+      }
+     ],
+     "AAAA": [
+      {
+       "value": "2001:db8:50::55",
+       "ttl": 180
+      }
+     ],
+     "MX": [
+      {
+       "value": "mail.healthdesk.test",
+       "ttl": 300,
+       "priority": 10
+      }
+     ],
+     "TXT": [
+      {
+       "value": "v=spf1 mx -all",
+       "ttl": 300
+      }
+     ]
+    },
+    "ns1": {
+     "A": [
+      {
+       "value": "198.51.100.20",
+       "ttl": 600
+      }
+     ]
+    },
+    "ns2": {
+     "A": [
+      {
+       "value": "198.51.100.21",
+       "ttl": 600
+      }
+     ]
+    },
+    "mail": {
+     "A": [
+      {
+       "value": "198.51.100.85",
+       "ttl": 300
+      }
+     ]
+    }
+   }
+  },
+  "edupay.test": {
+   "authServer": {
+    "name": "ns1.edupay.test",
+    "ip": "198.51.100.30"
+   },
+   "names": {
+    "@": {
+     "NS": [
+      {
+       "value": "ns1.edupay.test",
+       "ttl": 600
+      },
+      {
+       "value": "ns2.edupay.test",
+       "ttl": 600
+      }
+     ],
+     "A": [
+      {
+       "value": "198.51.100.77",
+       "ttl": 90
+      }
+     ],
+     "AAAA": [
+      {
+       "value": "2001:db8:60::77",
+       "ttl": 90
+      }
+     ],
+     "MX": [
+      {
+       "value": "mx.edupay.test",
+       "ttl": 300,
+       "priority": 5
+      }
+     ],
+     "TXT": [
+      {
+       "value": "v=spf1 ip4:198.51.100.78 -all",
+       "ttl": 300
+      }
+     ]
+    },
+    "ns1": {
+     "A": [
+      {
+       "value": "198.51.100.30",
+       "ttl": 600
+      }
+     ]
+    },
+    "ns2": {
+     "A": [
+      {
+       "value": "198.51.100.31",
+       "ttl": 600
+      }
+     ]
+    },
+    "mx": {
+     "A": [
+      {
+       "value": "198.51.100.107",
+       "ttl": 300
+      }
+     ]
+    }
+   }
+  },
+  "civicportal.test": {
+   "authServer": {
+    "name": "ns1.civicportal.test",
+    "ip": "203.0.113.10"
+   },
+   "names": {
+    "@": {
+     "NS": [
+      {
+       "value": "ns1.civicportal.test",
+       "ttl": 600
+      },
+      {
+       "value": "ns2.civicportal.test",
+       "ttl": 600
+      }
+     ],
+     "A": [
+      {
+       "value": "203.0.113.15",
+       "ttl": 300
+      }
+     ],
+     "AAAA": [
+      {
+       "value": "2001:db8:70::15",
+       "ttl": 300
+      }
+     ],
+     "MX": [
+      {
+       "value": "mail.civicportal.test",
+       "ttl": 300,
+       "priority": 10
+      }
+     ],
+     "TXT": [
+      {
+       "value": "v=spf1 mx ~all",
+       "ttl": 300
+      }
+     ]
+    },
+    "ns1": {
+     "A": [
+      {
+       "value": "203.0.113.10",
+       "ttl": 600
+      }
+     ]
+    },
+    "ns2": {
+     "A": [
+      {
+       "value": "203.0.113.11",
+       "ttl": 600
+      }
+     ]
+    },
+    "mail": {
+     "A": [
+      {
+       "value": "203.0.113.45",
+       "ttl": 300
+      }
+     ]
+    }
+   }
+  },
+  "devnotes.example": {
+   "authServer": {
+    "name": "ns1.devnotes.example",
+    "ip": "203.0.113.20"
+   },
+   "names": {
+    "@": {
+     "NS": [
+      {
+       "value": "ns1.devnotes.example",
+       "ttl": 600
+      },
+      {
+       "value": "ns2.devnotes.example",
+       "ttl": 600
+      }
+     ],
+     "A": [
+      {
+       "value": "203.0.113.24",
+       "ttl": 120
+      }
+     ],
+     "AAAA": [
+      {
+       "value": "2001:db8:80::24",
+       "ttl": 120
+      }
+     ],
+     "MX": [
+      {
+       "value": "mail.devnotes.example",
+       "ttl": 300,
+       "priority": 10
+      }
+     ],
+     "TXT": [
+      {
+       "value": "v=spf1 mx -all",
+       "ttl": 300
+      },
+      {
+       "value": "verify=devnotes-2026-ok",
+       "ttl": 300
+      }
+     ]
+    },
+    "ns1": {
+     "A": [
+      {
+       "value": "203.0.113.20",
+       "ttl": 600
+      }
+     ]
+    },
+    "ns2": {
+     "A": [
+      {
+       "value": "203.0.113.21",
+       "ttl": 600
+      }
+     ]
+    },
+    "mail": {
+     "A": [
+      {
+       "value": "203.0.113.54",
+       "ttl": 300
+      }
+     ]
+    }
+   }
+  },
+  "greenfarm.example": {
+   "authServer": {
+    "name": "ns1.greenfarm.example",
+    "ip": "203.0.113.30"
+   },
+   "names": {
+    "@": {
+     "NS": [
+      {
+       "value": "ns1.greenfarm.example",
+       "ttl": 600
+      },
+      {
+       "value": "ns2.greenfarm.example",
+       "ttl": 600
+      }
+     ],
+     "A": [
+      {
+       "value": "203.0.113.61",
+       "ttl": 120
+      }
+     ],
+     "AAAA": [
+      {
+       "value": "2001:db8:90::61",
+       "ttl": 120
+      }
+     ],
+     "MX": [
+      {
+       "value": "inbox.greenfarm.example",
+       "ttl": 300,
+       "priority": 10
+      }
+     ],
+     "TXT": [
+      {
+       "value": "v=spf1 mx -all",
+       "ttl": 300
+      }
+     ]
+    },
+    "ns1": {
+     "A": [
+      {
+       "value": "203.0.113.30",
+       "ttl": 600
+      }
+     ]
+    },
+    "ns2": {
+     "A": [
+      {
+       "value": "203.0.113.31",
+       "ttl": 600
+      }
+     ]
+    },
+    "inbox": {
+     "A": [
+      {
+       "value": "203.0.113.91",
+       "ttl": 300
+      }
+     ]
+    }
+   }
+  },
+  "transitlink.example": {
+   "authServer": {
+    "name": "ns1.transitlink.example",
+    "ip": "203.0.113.40"
+   },
+   "names": {
+    "@": {
+     "NS": [
+      {
+       "value": "ns1.transitlink.example",
+       "ttl": 600
+      },
+      {
+       "value": "ns2.transitlink.example",
+       "ttl": 600
+      }
+     ],
+     "A": [
+      {
+       "value": "203.0.113.99",
+       "ttl": 60
+      }
+     ],
+     "AAAA": [
+      {
+       "value": "2001:db8:100::99",
+       "ttl": 60
+      }
+     ],
+     "MX": [
+      {
+       "value": "mx.transitlink.example",
+       "ttl": 300,
+       "priority": 10
+      }
+     ],
+     "TXT": [
+      {
+       "value": "v=spf1 mx ~all",
+       "ttl": 300
+      }
+     ]
+    },
+    "ns1": {
+     "A": [
+      {
+       "value": "203.0.113.40",
+       "ttl": 600
+      }
+     ]
+    },
+    "ns2": {
+     "A": [
+      {
+       "value": "203.0.113.41",
+       "ttl": 600
+      }
+     ]
+    },
+    "mx": {
+     "A": [
+      {
+       "value": "203.0.113.129",
+       "ttl": 300
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -13,8 +13,8 @@ shows why a changed record reaches different users at different times.
 | Simulated database: 10 fictional domains (RFC 2606 `.test` / `.example`) | Built |
 | TTL cache with simulated clock | Built, tested |
 | "Change record" demo with two resolvers | Built, tested |
-| Troubleshooting mode (6 scenarios) | In progress |
-| 10-question quiz | In progress |
+| Troubleshooting lab (6 scenarios, command output and fixes) | Built, tested |
+| 10-question quiz with explanations | Built, tested |
 | Real subdomain and dig/nslookup evidence | In progress |
 
 ## Run locally
@@ -22,12 +22,16 @@ Open the folder in VS Code and start `index.html` with the **Live Server** exten
 needed because the page loads `data/records.json` with `fetch`, which browsers block on `file://`.
 
 ## Run the tests
-Requires Node 18 or newer: `node --test tests/engine.test.mjs`
+Requires Node 18 or newer: `npm test` (or `node --test tests/engine.test.mjs tests/content.test.mjs`)
 
 ## Structure
 - `index.html`: page structure
 - `css/styles.css`: responsive, high-contrast styling
 - `js/dnsEngine.js`: DNS logic (clock, caching resolver, lookup), no DOM
 - `js/app.js`: user interface
+- `js/choice.js`: shared multiple-choice component
+- `js/troubleshoot.js`: six fault scenarios
+- `js/quiz.js`: ten quiz questions
 - `data/records.json`: simulated DNS data
 - `tests/engine.test.mjs`: engine tests
+- `tests/content.test.mjs`: checks the scenarios and quiz are complete

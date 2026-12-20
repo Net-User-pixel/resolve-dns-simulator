@@ -1,5 +1,8 @@
 /* UI wiring for Resolve. All DNS logic lives in dnsEngine.js. */
 import { Clock, Resolver, DnsEngine } from './dnsEngine.js';
+import { mountChoiceSet } from './choice.js';
+import { SCENARIOS } from './troubleshoot.js';
+import { QUESTIONS } from './quiz.js';
 
 const $ = (s) => document.querySelector(s);
 const clock = new Clock();
@@ -168,3 +171,5 @@ async function init() {
   renderCache();
 }
 init();
+mountChoiceSet($('#trouble-root'), SCENARIOS, 'Scenario');
+mountChoiceSet($('#quiz-root'), QUESTIONS, 'Question');

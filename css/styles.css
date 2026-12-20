@@ -62,3 +62,21 @@ th{background:var(--paper)}
 footer{color:var(--muted);font-size:.9rem}
 @media (max-width:42rem){.actors{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:no-preference){.actors li{transition:background .2s,border-color .2s}}
+
+/* troubleshooting lab and quiz */
+:root{--good:#1b6e3c;--good-bg:#e3f3e8}
+@media (prefers-color-scheme:dark){:root{--good:#7fd8a0;--good-bg:#163826}}
+.choice:focus{outline:none}
+fieldset{border:2px solid var(--line);border-radius:4px;padding:.8rem 1rem;margin:1rem 0}
+legend{font-weight:600;padding:0 .4rem}
+.opt{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;padding:.5rem .6rem;border-radius:4px;margin:.2rem 0}
+.opt input{margin-top:.3rem;flex:none}
+.opt.right{background:var(--good-bg);outline:2px solid var(--good)}
+.opt.wrong{outline:2px solid var(--bad)}
+pre.evidence{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:.8rem;overflow-x:auto;font-family:var(--mono);font-size:.85rem;line-height:1.5}
+pre.evidence:focus-visible{outline:3px solid var(--teal)}
+.feedback{margin:1rem 0;padding:.2rem 0}
+.feedback:focus{outline:none}
+.feedback.good{border-left:4px solid var(--good);padding-left:.8rem}
+.feedback.bad{border-left:4px solid var(--bad);padding-left:.8rem}
+.feedback:empty{display:none}

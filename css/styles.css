@@ -80,3 +80,5 @@ pre.evidence:focus-visible{outline:3px solid var(--teal)}
 .feedback.good{border-left:4px solid var(--good);padding-left:.8rem}
 .feedback.bad{border-left:4px solid var(--bad);padding-left:.8rem}
 .feedback:empty{display:none}
+.opt:has(input:focus-visible){outline:3px solid var(--teal);outline-offset:1px}
+fieldset .hint{margin:.2rem 0 .6rem}

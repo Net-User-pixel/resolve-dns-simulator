@@ -36,6 +36,10 @@ export function mountChoiceSet(root, items, noun) {
     }
     const fs = el('fieldset');
     fs.append(el('legend', '', it.question));
+    const hint = el('p', 'hint', 'Keyboard: Tab moves into the options, the arrow keys move between them, then Tab to Check answer.');
+    hint.id = `c${id}-hint-${i}`;
+    fs.setAttribute('aria-describedby', hint.id);
+    fs.append(hint);
     const inputs = it.options.map((text, k) => {
       const label = el('label', 'opt');
       const r = document.createElement('input');

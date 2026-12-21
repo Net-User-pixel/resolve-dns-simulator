@@ -36,3 +36,25 @@ Bugs, Issues, or Suggestions Found- No visual or functional bugs found on my dev
 
 Brief Project Comment-
 The simulator demonstrates DNS resolution, caching, TTL expiration and DNS record updates effectively. 
+
+
+Design Lead Review
+Role: Design Lead
+10-Minute Role Task Results
+
+Page Layout — PASS:
+   The website layout was properly arranged, and the sections displayed correctly.
+Horizontal Scrolling — PASS:
+   Horizontal scrolling worked properly without cutting off important content.
+Buttons and Navigation — PASS:
+   Buttons and navigation links displayed correctly without overlapping.
+Dark and Light Mode — PASS:
+   Text and other page elements remained readable in both modes.
+200% Zoom Test — PASS:
+   The website remained usable and its content was accessible at 200% browser zoom.
+   
+Bugs, Issues, or Suggestions Found: No major visual or layout issues were observed during testing.
+
+Brief Design Lead Comment: The website has a clear layout and consistent design. Its navigation, buttons, colour
+modes and zoom responsiveness provide a good user experience.
+

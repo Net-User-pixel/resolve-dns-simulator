@@ -5,7 +5,7 @@
 - **GitHub Username:** @KUT0KI
 - **Role(s):** Project Lead
 - **Date Tested:** 21 Dec 2026
-- **Device & Browser:** Dell Inspiron 7570, Windows 11, Claude desktop built-in browser
+- **Device & Browser:** Dell Inspiron 7570, Windows 11, Chrome
 
 ## 10-Minute Role Task Results
 
